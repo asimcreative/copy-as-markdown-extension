@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - 2026-12-16
+
+### Added
+
+- Copy the current page link as `[title](url)` from the popup, the right-click menu or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>.
+- Copy the selection as Markdown (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>) with a DOM-based converter for headings, paragraphs, line breaks, emphasis, strikethrough, inline code, fenced code blocks with language, nested and ordered lists, task lists, links, images, blockquotes, horizontal rules and GFM tables.
+- Selections inside code blocks, lists and tables keep their container; text fields copy the raw selection.
+- Copy a link or an image as Markdown from their right-click menus.
+- Copy all tabs in the window as a Markdown list (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>) behind the optional `tabs` permission.
+- Options for inline or reference links, bullet character, a source line after selections and skipping browser pages in tab lists.
+- Popup with page preview, shortcut hints, output panel, *Copy again* and a light/dark/system theme.
+- Clipboard writes from the service worker through a short-lived offscreen document, with a badge to confirm.
+- Unit tests, a Playwright smoke test and a dependency-free `npm run zip`.
