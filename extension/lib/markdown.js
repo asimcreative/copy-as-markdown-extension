@@ -299,6 +299,72 @@
     return renderItems(items, ordered, start, ctx);
   }
 
+  function tableRows(table) {
+    const sections = { thead: [], body: [], tfoot: [] };
+    for (const child of table.children) {
+      const tag = tagOf(child);
+      if (tag === 'tr') sections.body.push(child);
+      else if (tag === 'thead' || tag === 'tbody' || tag === 'tfoot') {
+        const bucket = tag === 'tbody' ? 'body' : tag;
+        for (const tr of child.children) if (tagOf(tr) === 'tr') sections[bucket].push(tr);
+      }
+    }
+    return sections.thead.concat(sections.body, sections.tfoot);
+  }
+
+  function cellText(cell, ctx) {
+    return blocksOf(cell, ctx)
+      .map((b) => b.text)
+      .join(' ')
+      .replace(/ {2}\n|\n/g, ' ')
+      .replace(/\|/g, '\\|')
+      .trim();
+  }
+
+  function cellAlign(cell) {
+    const value = String(cell.getAttribute('align') || (cell.style && cell.style.textAlign) || '').toLowerCase();
+    if (value === 'center') return ':---:';
+    if (value === 'right' || value === 'end') return '---:';
+    if (value === 'left' || value === 'start') return ':---';
+    return '---';
+  }
+
+  /** Renders a GFM pipe table. Single-column layout tables fall back to plain blocks. */
+  function renderTable(table, ctx) {
+    const rows = tableRows(table);
+    if (!rows.length) return [];
+    const cellsOf = (tr) => Array.from(tr.children).filter((c) => tagOf(c) === 'td' || tagOf(c) === 'th');
+    if (rows.every((tr) => cellsOf(tr).length <= 1)) {
+      return rows.flatMap((tr) => cellsOf(tr).flatMap((cell) => blocksOf(cell, ctx)));
+    }
+    const matrix = rows.map((tr) => {
+      const out = [];
+      for (const cell of cellsOf(tr)) {
+        out.push(cellText(cell, ctx));
+        const span = Math.min(parseInt(cell.getAttribute('colspan'), 10) || 1, 50);
+        for (let i = 1; i < span; i++) out.push('');
+      }
+      return out;
+    });
+    const width = Math.max(...matrix.map((r) => r.length));
+    const pad = (r) => r.concat(Array(width - r.length).fill(''));
+    // GFM needs a header row; without a <thead> the first row plays that part.
+    const header = pad(matrix[0]);
+    const headCells = cellsOf(rows[0]);
+    const aligns = header.map((_, i) => (headCells[i] ? cellAlign(headCells[i]) : '---'));
+    const line = (cells) => '|' + cells.map((c) => (c ? ' ' + c + ' ' : ' ')).join('|') + '|';
+    const lines = [line(header), '| ' + aligns.join(' | ') + ' |'];
+    for (const r of matrix.slice(1)) lines.push(line(pad(r)));
+    const blocks = [];
+    const caption = table.caption;
+    if (caption) {
+      const text = finishInline(inlineChildren(caption, ctx));
+      if (text) blocks.push({ kind: 'p', text: wrap(text, '**') });
+    }
+    blocks.push({ kind: 'table', text: lines.join('\n') });
+    return blocks;
+  }
+
   function renderBlock(el, ctx) {
     const tag = tagOf(el);
     if (SKIP_TAGS.has(tag) || el.hasAttribute('hidden')) return [];
@@ -326,6 +392,8 @@
       }
       case 'hr':
         return [{ kind: 'hr', text: '---' }];
+      case 'table':
+        return renderTable(el, ctx);
       case 'dt':
       case 'summary': {
         const text = finishInline(inlineChildren(el, ctx));
