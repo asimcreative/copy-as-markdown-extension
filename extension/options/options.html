@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Copy as Markdown options</title>
+    <script src="../ui/theme.js"></script>
+    <link rel="stylesheet" href="../ui/base.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <img src="../icons/icon-48.png" width="40" height="40" alt="" />
+        <div>
+          <h1>Copy as Markdown</h1>
+          <p class="sub">Options are saved as soon as you change them.</p>
+        </div>
+        <p id="saved" class="saved" role="status" aria-live="polite"></p>
+      </header>
+
+      <div class="grid">
+        <form id="form" class="card" novalidate>
+          <fieldset>
+            <legend>Link style</legend>
+            <label class="choice">
+              <input type="radio" name="linkStyle" value="inline" />
+              <span><strong>Inline</strong> <code>[Title](https://example.com)</code></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="linkStyle" value="reference" />
+              <span><strong>Reference</strong> <code>[Title][1]</code> with <code>[1]: https://example.com</code> below</span>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Bullet character for lists</legend>
+            <div class="segmented">
+              <label><input type="radio" name="bullet" value="-" /><span>-</span></label>
+              <label><input type="radio" name="bullet" value="*" /><span>*</span></label>
+              <label><input type="radio" name="bullet" value="+" /><span>+</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Extras</legend>
+            <label class="switch">
+              <input type="checkbox" name="includeSource" />
+              <span class="track" aria-hidden="true"></span>
+              <span>Add a <code>Source: [title](url)</code> line after copied selections</span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" name="skipInternalTabs" />
+              <span class="track" aria-hidden="true"></span>
+              <span>Leave browser pages (<code>chrome://</code>, <code>edge://</code>) out of tab lists</span>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Appearance</legend>
+            <label class="inline-field" for="theme">Theme
+              <select id="theme">
+                <option value="system">Match system</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </label>
+          </fieldset>
+        </form>
+
+        <aside class="side">
+          <section class="card">
+            <h2>Preview</h2>
+            <pre id="preview" class="preview" aria-live="polite"></pre>
+          </section>
+
+          <section class="card" id="permissions">
+            <h2>Tab access</h2>
+            <p id="tabs-status" class="muted">Checking…</p>
+            <button id="tabs-toggle" class="btn" type="button">Allow access</button>
+            <p class="muted small">Only needed for <em>Copy all tabs</em>. It lets the extension read the titles and addresses of tabs in the current window when you ask for the list. Nothing is stored or sent anywhere.</p>
+          </section>
+
+          <section class="card">
+            <h2>Keyboard shortcuts</h2>
+            <ul id="shortcuts" class="shortcuts"></ul>
+            <button id="edit-shortcuts" class="btn" type="button">Change shortcuts</button>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="foot">
+        <span class="credit">Developed by <a href="https://www.asimsaleem.dev" target="_blank" rel="noopener">Asim Saleem</a></span>
+        <a class="credit" href="https://github.com/asimcreative/copy-as-markdown-extension" target="_blank" rel="noopener">Source code</a>
+      </footer>
+    </div>
+
+    <script src="../lib/markdown.js"></script>
+    <script src="../lib/options.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
