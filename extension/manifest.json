@@ -36,7 +36,7 @@
       "description": "Copy selection as Markdown"
     },
     "copy-all-tabs": {
-      "suggested_key": { "default": "Alt+Shift+T" },
+      "suggested_key": { "default": "Alt+Shift+K" },
       "description": "Copy all tabs in this window as a Markdown list"
     }
   },
