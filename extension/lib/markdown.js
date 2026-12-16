@@ -435,10 +435,146 @@
     return markdown;
   }
 
+  // ---------------------------------------------------------------------
+  // Links, images and tab lists
+  // ---------------------------------------------------------------------
+
+  const INTERNAL_URL = /^(chrome|chrome-extension|chrome-search|chrome-untrusted|edge|brave|opera|vivaldi|about|devtools|view-source):/i;
+
+  function isInternalUrl(url) {
+    return INTERNAL_URL.test(String(url || ''));
+  }
+
+  function labelFor(title, url) {
+    const text = collapse(title || '').trim();
+    return escapeLinkText(text || url);
+  }
+
+  /** `[title](url)`, or a reference link followed by its definition. */
+  function linkMarkdown(title, url, options) {
+    const opts = Object.assign({}, DEFAULTS, options || {});
+    const label = labelFor(title, url);
+    if (opts.linkStyle === 'reference') return `[${label}][1]\n\n[1]: ${formatDestination(url)}`;
+    return `[${label}](${formatDestination(url)})`;
+  }
+
+  /** `![alt](src "title")` */
+  function imageMarkdown(alt, src, title) {
+    return '![' + escapeLinkText(alt || '') + '](' + formatDestination(src) + formatTitle(title) + ')';
+  }
+
+  /** A bullet list of `[title](url)` links, one per tab. */
+  function tabListMarkdown(tabs, options) {
+    const opts = Object.assign({}, DEFAULTS, { skipInternal: false }, options || {});
+    const list = (tabs || []).filter((t) => t && t.url && !(opts.skipInternal && isInternalUrl(t.url)));
+    if (opts.linkStyle === 'reference') {
+      const items = list.map((t, i) => `${opts.bullet} [${labelFor(t.title, t.url)}][${i + 1}]`);
+      const defs = list.map((t, i) => `[${i + 1}]: ${formatDestination(t.url)}`);
+      return items.length ? items.join('\n') + '\n\n' + defs.join('\n') : '';
+    }
+    return list.map((t) => `${opts.bullet} [${labelFor(t.title, t.url)}](${formatDestination(t.url)})`).join('\n');
+  }
+
+  /** Appends a "Source:" line that links back to the page. */
+  function withSource(markdown, title, url) {
+    if (!markdown || !url) return markdown;
+    return `${markdown}\n\nSource: [${labelFor(title, url)}](${formatDestination(url)})`;
+  }
+
+  // ---------------------------------------------------------------------
+  // Page helpers (run inside the page after injection)
+  // ---------------------------------------------------------------------
+
+  function shell(original, child) {
+    const copy = original.cloneNode(false);
+    copy.appendChild(child);
+    return copy;
+  }
+
+  /**
+   * Clones a selection range. When the selection sits inside a code block,
+   * list or table, the clone is wrapped in an empty copy of that container so
+   * the Markdown keeps its fence, bullets or table layout.
+   */
+  function cloneRange(range) {
+    const frag = range.cloneContents();
+    let anc = range.commonAncestorContainer;
+    if (anc && anc.nodeType !== ELEMENT_NODE) anc = anc.parentNode;
+    if (!anc || !anc.closest) return frag;
+    const pre = anc.closest('pre');
+    if (pre) {
+      const code = anc.closest('code');
+      return shell(pre, code && pre.contains(code) ? shell(code, frag) : frag);
+    }
+    const code = anc.closest('code, kbd, samp');
+    if (code) return shell(code, frag);
+    const tag = tagOf(anc);
+    if (tag === 'ul' || tag === 'ol') return shell(anc, frag);
+    const table = anc.closest('table');
+    if (!table) return frag;
+    if (tag === 'tr') return shell(table, shell(anc, frag));
+    if (tag === 'thead' || tag === 'tbody' || tag === 'tfoot') return shell(table, shell(anc, frag));
+    if (tag === 'table') return shell(table, frag);
+    return frag;
+  }
+
+  /**
+   * Markdown for the current selection in a window. Text fields keep their own
+   * selection outside the document selection, so their raw text is returned.
+   */
+  function selectionToMarkdown(win, options) {
+    const doc = win.document;
+    const active = doc.activeElement;
+    const activeTag = tagOf(active);
+    if (activeTag === 'textarea' || activeTag === 'input') {
+      try {
+        const { selectionStart: start, selectionEnd: end } = active;
+        if (typeof start === 'number' && end > start) return active.value.slice(start, end);
+      } catch (e) {
+        /* input types without selection support */
+      }
+    }
+    const selection = win.getSelection();
+    if (!selection || selection.isCollapsed || !selection.rangeCount) return '';
+    const container = doc.createElement('div');
+    for (let i = 0; i < selection.rangeCount; i++) container.appendChild(cloneRange(selection.getRangeAt(i)));
+    return htmlToMarkdown(container, Object.assign({}, options || {}, { baseUrl: doc.baseURI }));
+  }
+
+  /** Alt and title text for the image the context menu was opened on. */
+  function findImage(doc, src) {
+    for (const img of Array.from(doc.images || [])) {
+      if (img.currentSrc === src || img.src === src) {
+        return { alt: img.getAttribute('alt') || '', title: img.getAttribute('title') || '' };
+      }
+    }
+    return null;
+  }
+
+  /** Visible text for the link the context menu was opened on. */
+  function findLink(doc, href) {
+    for (const a of Array.from(doc.links || [])) {
+      if (a.href === href) {
+        const img = a.querySelector('img[alt]');
+        const text = collapse(a.textContent).trim() || (img ? img.getAttribute('alt') : '');
+        return { text: collapse(text).trim(), title: a.getAttribute('title') || '' };
+      }
+    }
+    return null;
+  }
+
   return {
     htmlToMarkdown,
     escapeText,
     escapeLinkText,
-    formatDestination
+    formatDestination,
+    isInternalUrl,
+    linkMarkdown,
+    imageMarkdown,
+    tabListMarkdown,
+    withSource,
+    selectionToMarkdown,
+    findImage,
+    findLink
   };
 });
