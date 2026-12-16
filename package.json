@@ -1,0 +1,37 @@
+{
+  "name": "copy-as-markdown-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome, Edge and Brave extension that copies the page link, selected text, images and all open tabs as clean Markdown from the context menu, popup or a keyboard shortcut.",
+  "keywords": [
+    "chrome-extension",
+    "manifest-v3",
+    "markdown",
+    "html-to-markdown",
+    "copy-as-markdown",
+    "clipboard",
+    "productivity"
+  ],
+  "homepage": "https://github.com/asimcreative/copy-as-markdown-extension#readme",
+  "bugs": {
+    "url": "https://github.com/asimcreative/copy-as-markdown-extension/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asimcreative/copy-as-markdown-extension.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}
