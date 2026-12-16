@@ -111,3 +111,11 @@ test('accepts HTML strings, fragments and documents', () => {
   frag.appendChild(dom.window.document.createTextNode('plain'));
   assert.equal(md.htmlToMarkdown(frag), 'plain');
 });
+
+test('aria-hidden decorations such as heading anchors are skipped', () => {
+  assert.equal(convert('<h2><a href="#intro" aria-hidden="true">#</a>Intro</h2><p>Text<span aria-hidden="true">*</span></p>'), '## Intro\n\nText');
+});
+
+test('code language from GitHub highlight wrappers', () => {
+  assert.equal(convert('<div class="highlight highlight-source-python notranslate"><pre>print(1)</pre></div>'), '```python\nprint(1)\n```');
+});

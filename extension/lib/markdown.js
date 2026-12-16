@@ -43,6 +43,11 @@
     return BLOCK_TAGS.has(tagOf(node));
   }
 
+  /** Hidden elements and aria-hidden decorations such as heading anchor icons. */
+  function isHidden(el) {
+    return el.hasAttribute('hidden') || el.getAttribute('aria-hidden') === 'true';
+  }
+
   function isWordChar(ch) {
     return !!ch && /[\p{L}\p{N}]/u.test(ch);
   }
@@ -182,7 +187,7 @@
     if (node.nodeType === TEXT_NODE) return escapeText(collapse(node.nodeValue));
     if (node.nodeType !== ELEMENT_NODE) return '';
     const tag = tagOf(node);
-    if (SKIP_TAGS.has(tag) || node.hasAttribute('hidden')) return '';
+    if (SKIP_TAGS.has(tag) || isHidden(node)) return '';
     switch (tag) {
       case 'br':
         return '\n';
@@ -248,8 +253,9 @@
 
   function renderPre(el) {
     const code = el.querySelector('code');
-    const classes = ((code && code.getAttribute('class')) || '') + ' ' + (el.getAttribute('class') || '');
-    const lang = (/(?:^|\s)lang(?:uage)?-([\w#+.-]+)/.exec(classes) || [])[1] || '';
+    const classes = [code, el, el.parentElement].map((node) => (node && node.getAttribute('class')) || '').join(' ');
+    // language-js / lang-js (Prism, highlight.js, most Markdown renderers), highlight-source-js (GitHub).
+    const lang = (/(?:^|\s)(?:lang(?:uage)?|highlight-source)-([\w#+.-]+)/.exec(classes) || [])[1] || '';
     const text = el.textContent.replace(/\r\n?/g, '\n').replace(/\n+$/, '');
     if (!text.trim()) return '';
     const longest = (text.match(/`{3,}/g) || []).reduce((max, run) => Math.max(max, run.length), 0);
@@ -367,7 +373,7 @@
 
   function renderBlock(el, ctx) {
     const tag = tagOf(el);
-    if (SKIP_TAGS.has(tag) || el.hasAttribute('hidden')) return [];
+    if (SKIP_TAGS.has(tag) || isHidden(el)) return [];
     switch (tag) {
       case 'h1':
       case 'h2':
