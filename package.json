@@ -30,7 +30,8 @@
   },
   "scripts": {
     "test": "node --test \"test/**/*.test.js\"",
-    "icons": "node scripts/build-icons.js"
+    "icons": "node scripts/build-icons.js",
+    "smoke": "node scripts/smoke.js"
   },
   "devDependencies": {
     "jsdom": "^31.3.0",
