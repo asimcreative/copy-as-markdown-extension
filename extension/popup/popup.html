@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Copy as Markdown</title>
+    <script src="../ui/theme.js"></script>
+    <link rel="stylesheet" href="../ui/base.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <img class="logo" src="../icons/icon-32.png" width="24" height="24" alt="" />
+      <h1>Copy as Markdown</h1>
+      <button id="theme" class="icon-btn" type="button" title="Theme: system" aria-label="Theme: system">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5" />
+          <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+        </svg>
+      </button>
+      <button id="open-options" class="icon-btn" type="button" title="Options" aria-label="Options">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+          <circle cx="16" cy="7" r="2" />
+          <circle cx="10" cy="17" r="2" />
+        </svg>
+      </button>
+    </header>
+
+    <section class="page" aria-label="Current page">
+      <div class="page-text">
+        <p id="page-title" class="page-title">Loading…</p>
+        <p id="page-host" class="page-host"></p>
+      </div>
+    </section>
+
+    <main class="actions">
+      <button class="action" type="button" id="copy-page" data-kind="page">
+        <span class="action-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg>
+        </span>
+        <span class="action-text">
+          <span class="action-label">Copy page link</span>
+          <span class="action-hint"><code>[title](url)</code></span>
+        </span>
+        <kbd data-command="copy-page-link" hidden></kbd>
+      </button>
+
+      <button class="action" type="button" id="copy-selection" data-kind="selection">
+        <span class="action-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h13" /><path d="M18 10v8" /></svg>
+        </span>
+        <span class="action-text">
+          <span class="action-label">Copy selection</span>
+          <span class="action-hint">Headings, lists, links, code and tables</span>
+        </span>
+        <kbd data-command="copy-selection" hidden></kbd>
+      </button>
+
+      <button class="action" type="button" id="copy-tabs" data-kind="tabs">
+        <span class="action-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2" /><path d="M3 10h18M8 5v5" /></svg>
+        </span>
+        <span class="action-text">
+          <span class="action-label">Copy all tabs <span id="tab-count" class="count"></span></span>
+          <span class="action-hint" id="tabs-hint">A Markdown list of this window</span>
+        </span>
+        <kbd data-command="copy-all-tabs" hidden></kbd>
+      </button>
+    </main>
+
+    <section class="result" aria-label="Copied Markdown">
+      <div class="result-head">
+        <p id="status" class="status" role="status" aria-live="polite">Pick what to copy.</p>
+        <button id="copy-again" class="btn btn-small" type="button" hidden>Copy again</button>
+      </div>
+      <label for="output" class="sr-only">Markdown output</label>
+      <textarea id="output" class="output" rows="6" readonly placeholder="The Markdown you copy appears here."></textarea>
+    </section>
+
+    <footer class="foot">
+      <button id="open-shortcuts" class="link-btn" type="button">Keyboard shortcuts</button>
+      <span class="credit">Developed by <a href="https://www.asimsaleem.dev" target="_blank" rel="noopener">Asim Saleem</a></span>
+    </footer>
+
+    <script src="../lib/markdown.js"></script>
+    <script src="../lib/options.js"></script>
+    <script src="../lib/actions.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
