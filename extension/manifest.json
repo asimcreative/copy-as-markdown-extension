@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Copy as Markdown",
+  "short_name": "Copy as MD",
+  "version": "1.0.0",
+  "description": "Copy the page link, selected text, links, images or all open tabs as clean Markdown from the right-click menu, popup or a shortcut.",
+  "author": "Muhammad Asim Saleem",
+  "homepage_url": "https://github.com/asimcreative/copy-as-markdown-extension",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "contextMenus", "storage", "offscreen", "clipboardWrite"],
+  "optional_permissions": ["tabs"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Copy as Markdown",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "commands": {
+    "copy-page-link": {
+      "suggested_key": { "default": "Alt+Shift+L" },
+      "description": "Copy page link as Markdown"
+    },
+    "copy-selection": {
+      "suggested_key": { "default": "Alt+Shift+M" },
+      "description": "Copy selection as Markdown"
+    },
+    "copy-all-tabs": {
+      "suggested_key": { "default": "Alt+Shift+T" },
+      "description": "Copy all tabs in this window as a Markdown list"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}
