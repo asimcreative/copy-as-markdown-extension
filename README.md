@@ -1,6 +1,8 @@
-# Copy as Markdown
+# Copy as Markdown: Chrome extension to copy links, selections and tables as Markdown
 
-> Copy the page link, any selection, a link, an image or every open tab as clean Markdown, from the right-click menu, the toolbar popup or a keyboard shortcut. Works in Chrome, Edge and Brave.
+Copy as Markdown is a free, open-source Chrome extension for developers and writers that copies the page link, any selection, a link, an image or every open tab as clean Markdown, from the right-click menu, the toolbar popup or a keyboard shortcut. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev). Works in Chrome, Edge and Brave.
+
+**Install:** `git clone https://github.com/asimcreative/copy-as-markdown-extension.git`, then load the `extension` folder unpacked ([steps below](#install)). It is not on the Chrome Web Store yet.
 
 [![CI](https://github.com/asimcreative/copy-as-markdown-extension/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/copy-as-markdown-extension/actions/workflows/ci.yml)
 ![Manifest V3](https://img.shields.io/badge/manifest-v3-00a67d)
@@ -11,7 +13,7 @@ Writing docs, issues, notes or README files? Stop rebuilding links by hand. Sele
 
 | Light | Dark |
 | --- | --- |
-| ![Popup in light mode](docs/popup-light.png) | ![Popup in dark mode](docs/popup-dark.png) |
+| ![Copy as Markdown popup in light mode with buttons to copy the page link, the selection and all tabs as Markdown](docs/popup-light.png) | ![Copy as Markdown popup in dark mode](docs/popup-dark.png) |
 
 ## Features
 
@@ -63,6 +65,32 @@ There are no host permissions, no content scripts that run on every page, no rem
 ## Privacy
 
 Everything happens on your device. Nothing you copy is stored beyond the current browser session, and nothing is ever sent anywhere. See [PRIVACY.md](PRIVACY.md).
+
+## FAQ
+
+### How do I copy a web page selection as Markdown in Chrome?
+
+Select part of the page and press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>, or right-click and choose the *Copy … as Markdown* entry. Headings, lists, links, code blocks and tables are converted to Markdown and put on the clipboard.
+
+### What data does the extension read, and does it send anything?
+
+It reads the title, address and selection of the current tab only when you use the menu, the popup or a shortcut, and the tab titles and addresses of the window only for *Copy all tabs* (optional `tabs` permission). Nothing is sent anywhere, there are no network requests, and the last copy is kept only for the current browser session.
+
+### How do I install it from GitHub?
+
+It is not on the Chrome Web Store yet. Clone or download this repository, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `extension` folder. Full steps are in [Install](#install).
+
+### What are the keyboard shortcuts?
+
+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> copies the page link, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> copies the selection and <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> copies all tabs in the window. Change them at `chrome://extensions/shortcuts`.
+
+### Which browsers are supported?
+
+Chrome, Edge and Brave 116 or newer (Manifest V3). There is no Firefox build yet; it is on the roadmap.
+
+### Does it convert tables to Markdown?
+
+Yes. Basic HTML tables become GitHub Flavored Markdown pipe tables, with the header row, column alignment, colspan padding and escaped pipes.
 
 ## Development
 
