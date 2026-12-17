@@ -2,6 +2,7 @@
 
 > Copy the page link, any selection, a link, an image or every open tab as clean Markdown, from the right-click menu, the toolbar popup or a keyboard shortcut. Works in Chrome, Edge and Brave.
 
+[![CI](https://github.com/asimcreative/copy-as-markdown-extension/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/copy-as-markdown-extension/actions/workflows/ci.yml)
 ![Manifest V3](https://img.shields.io/badge/manifest-v3-00a67d)
 ![License: MIT](https://img.shields.io/badge/license-MIT-00a67d)
 ![No tracking](https://img.shields.io/badge/tracking-none-00a67d)
