@@ -8,6 +8,15 @@ test('headings use ATX style for all six levels', () => {
   assert.equal(convert('<h1>One</h1><h2>Two</h2><h6>Six <em>deep</em></h6>'), '# One\n\n## Two\n\n###### Six *deep*');
 });
 
+test('headings ending in a run of # keep it instead of losing it as a closing sequence', () => {
+  assert.equal(convert('<h2>Learn C #</h2>'), '## Learn C \\#');
+  assert.equal(convert('<h3>Issue ##</h3>'), '### Issue \\##');
+  assert.equal(convert('<h1>#</h1>'), '# \\#');
+  // "#" inside a word or followed by text is not a closing sequence.
+  assert.equal(convert('<h2>C# and F#</h2>'), '## C# and F#');
+  assert.equal(convert('<h2>Item #5</h2>'), '## Item #5');
+});
+
 test('paragraphs are separated by a blank line and whitespace collapses', () => {
   assert.equal(convert('<p>  Hello\n   world  </p>\n<p>Second</p>'), 'Hello world\n\nSecond');
 });

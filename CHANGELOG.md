@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- A heading whose text ends in a run of `#` (for example "Learn C #") lost those characters when the Markdown was rendered, because ` #` at the end of an ATX heading is read as an optional closing sequence. The run is now escaped (`## Learn C \#`).
+
 ## [1.0.0] - 2026-12-16
 
 ### Added

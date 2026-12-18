@@ -381,7 +381,11 @@
       case 'h4':
       case 'h5':
       case 'h6': {
-        const text = finishInline(inlineChildren(el, ctx)).replace(/ {2}\n/g, ' ');
+        // A heading that ends in " #" (or is only "#") would lose those
+        // characters as an optional closing sequence, so escape the run.
+        const text = finishInline(inlineChildren(el, ctx))
+          .replace(/ {2}\n/g, ' ')
+          .replace(/(^|\s)(#+)$/, '$1\\$2');
         return text ? [{ kind: 'h', text: '#'.repeat(Number(tag[1])) + ' ' + text }] : [];
       }
       case 'pre':
