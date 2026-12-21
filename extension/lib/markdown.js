@@ -263,10 +263,18 @@
     return fence + lang + '\n' + text + '\n' + fence;
   }
 
+  /** The number an <li value="..."> sets, or the running number of the list. */
+  function valueOf(li, running) {
+    const value = parseInt(li.getAttribute('value'), 10);
+    return value >= 0 ? value : running;
+  }
+
   function renderItems(items, ordered, start, ctx) {
     let loose = false;
-    const rendered = items.map((li, index) => {
-      const marker = ordered ? `${start + index}.` : ctx.opts.bullet;
+    let number = start;
+    const rendered = items.map((li) => {
+      if (ordered) number = valueOf(li, number);
+      const marker = ordered ? `${number++}.` : ctx.opts.bullet;
       const blocks = blocksOf(li, ctx);
       let body = '';
       blocks.forEach((block, i) => {
@@ -501,6 +509,36 @@
     return copy;
   }
 
+  /** The number shown next to the item of an <ol> that holds the start of a range. */
+  function firstNumber(list, range) {
+    const inList = range.startContainer === list ? list.childNodes[range.startOffset] : range.startContainer;
+    const parsed = parseInt(list.getAttribute('start'), 10);
+    let number = Number.isFinite(parsed) ? parsed : 1;
+    for (const li of list.children) {
+      if (tagOf(li) !== 'li') continue;
+      number = valueOf(li, number);
+      if (!inList || li.contains(inList) || li.compareDocumentPosition(inList) & 2) break;
+      number++;
+    }
+    return number;
+  }
+
+  /**
+   * A cloned <ol> restarts at its own first number, so a selection that begins
+   * at step 3 would be copied as step 1. This puts the real number on the lists
+   * the selection starts in: always the first child at each level of the clone.
+   */
+  function keepNumbers(frag, range, anc) {
+    const path = [];
+    for (let node = range.startContainer; node && node !== anc; node = node.parentNode) path.unshift(node);
+    let copy = frag.firstChild;
+    for (const node of path) {
+      if (!copy) return;
+      if (tagOf(node) === 'ol' && tagOf(copy) === 'ol') copy.setAttribute('start', String(firstNumber(node, range)));
+      copy = copy.firstChild;
+    }
+  }
+
   /**
    * Clones a selection range. When the selection sits inside a code block,
    * list or table, the clone is wrapped in an empty copy of that container so
@@ -511,6 +549,7 @@
     let anc = range.commonAncestorContainer;
     if (anc && anc.nodeType !== ELEMENT_NODE) anc = anc.parentNode;
     if (!anc || !anc.closest) return frag;
+    keepNumbers(frag, range, anc);
     const pre = anc.closest('pre');
     if (pre) {
       const code = anc.closest('code');
@@ -519,7 +558,11 @@
     const code = anc.closest('code, kbd, samp');
     if (code) return shell(code, frag);
     const tag = tagOf(anc);
-    if (tag === 'ul' || tag === 'ol') return shell(anc, frag);
+    if (tag === 'ul' || tag === 'ol') {
+      const list = shell(anc, frag);
+      if (tag === 'ol') list.setAttribute('start', String(firstNumber(anc, range)));
+      return list;
+    }
     const table = anc.closest('table');
     if (!table) return frag;
     if (tag === 'tr') return shell(table, shell(anc, frag));

@@ -44,6 +44,28 @@ test('a selection across list items keeps the list and bullet option', () => {
   assert.equal(md.selectionToMarkdown(win), '1. First\n2. Second\n3. Third');
 });
 
+test('a selection that starts inside a numbered list keeps the original numbers', () => {
+  const win = page('<h2>Steps</h2><ol id="list"><li>One</li>\n<li>Two</li>\n<li id="three">Three</li>\n<li id="four">Four</li></ol><p id="after">Done</p>');
+  const doc = win.document;
+  const text = (id) => doc.getElementById(id).firstChild;
+  select(win, text('three'), 0, text('four'), 4);
+  assert.equal(md.selectionToMarkdown(win), '3. Three\n4. Four');
+  // The selection runs on past the list, so the list itself is only partly inside it.
+  select(win, text('three'), 0, text('after'), 4);
+  assert.equal(md.selectionToMarkdown(win), '3. Three\n4. Four\n\nDone');
+  // Boundaries on the list element itself, as "select node" style selections produce.
+  const list = doc.getElementById('list');
+  select(win, list, 2, list, 5);
+  assert.equal(md.selectionToMarkdown(win), '2. Two\n3. Three');
+});
+
+test('a selection inside a nested numbered list keeps the numbers at every level', () => {
+  const win = page('<ol start="5"><li>Five</li><li>Six<ol><li>a</li><li id="b">b</li></ol></li><li id="seven">Seven</li></ol>');
+  const doc = win.document;
+  select(win, doc.getElementById('b').firstChild, 0, doc.getElementById('seven').firstChild, 5);
+  assert.equal(md.selectionToMarkdown(win), '6. 2. b\n7. Seven');
+});
+
 test('a selection across table rows keeps the table', () => {
   const win = page('<table><tbody><tr id="r1"><td>a</td><td>b</td></tr><tr id="r2"><td>c</td><td>d</td></tr></tbody></table>');
   const doc = win.document;
