@@ -73,9 +73,9 @@
     return String(text).replace(/\s+/g, ' ');
   }
 
-  /** Text for the [label] part of a link or image. */
+  /** Plain text for the [label] part of a link or image: tags, emphasis and code marks stay literal. */
   function escapeLinkText(text) {
-    return collapse(text).trim().replace(/[\\[\]]/g, '\\$&');
+    return escapeText(collapse(text).trim());
   }
 
   /** Makes a URL safe for the (destination) part of a link. */
