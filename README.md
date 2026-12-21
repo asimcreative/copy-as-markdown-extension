@@ -100,7 +100,7 @@ Requires Node.js 22 or newer.
 npm install
 npm test        # unit tests (node:test + jsdom) for the converter, formatters, selection and options
 npm run smoke   # loads the extension in Chromium with Playwright and drives the popup, worker and options
-npm run zip     # packs extension/ into dist/copy-as-markdown-extension-1.0.0.zip
+npm run zip     # packs extension/ into dist/copy-as-markdown-extension-1.0.1.zip
 npm run icons   # re-renders the PNG icons from assets/icon.svg
 ```
 

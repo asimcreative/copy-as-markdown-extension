@@ -1,6 +1,6 @@
 {
   "name": "copy-as-markdown-extension",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Chrome, Edge and Brave extension that copies the page link, selected text, images and all open tabs as clean Markdown from the context menu, popup or a keyboard shortcut.",
   "keywords": [

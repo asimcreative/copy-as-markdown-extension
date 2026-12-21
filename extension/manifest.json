@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Copy as Markdown",
   "short_name": "Copy as MD",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Copy the page link, selected text, links, images or all open tabs as clean Markdown from the right-click menu, popup or a shortcut.",
   "author": "Muhammad Asim Saleem",
   "homepage_url": "https://github.com/asimcreative/copy-as-markdown-extension",
