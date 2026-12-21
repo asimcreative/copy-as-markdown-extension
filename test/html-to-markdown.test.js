@@ -78,6 +78,11 @@ test('ordered lists keep the start number and indent under the marker', () => {
   assert.equal(convert('<ol start="9"><li>Nine</li><li>Ten<ol><li>Sub</li></ol></li></ol>'), '9. Nine\n10. Ten\n    1. Sub');
 });
 
+test('ordered lists follow the value attribute of an item', () => {
+  assert.equal(convert('<ol><li value="4">Four</li><li>Five</li></ol>'), '4. Four\n5. Five');
+  assert.equal(convert('<ol><li value="x">One</li><li>Two</li></ol>'), '1. One\n2. Two');
+});
+
 test('list items with paragraphs make a loose list', () => {
   assert.equal(convert('<ul><li><p>First</p><p>More</p></li><li><p>Second</p></li></ul>'), '- First\n\n  More\n\n- Second');
 });

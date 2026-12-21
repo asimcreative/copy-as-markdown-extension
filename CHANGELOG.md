@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - A heading whose text ends in a run of `#` (for example "Learn C #") lost those characters when the Markdown was rendered, because ` #` at the end of an ATX heading is read as an optional closing sequence. The run is now escaped (`## Learn C \#`).
 - Page titles, tab titles and image alt text that contain tags, `*`, `_` or backticks are now escaped in the link label. Before, copying the link of a page titled `<dialog>: The Dialog element` gave a label where the tag was read as HTML and vanished, and `__init__` turned bold.
+- Copying part of a numbered list keeps the numbers shown on the page. Before, selecting steps 3 to 5 gave a list numbered 1 to 3. An item's own number (`<li value="4">`) is respected too.
 
 ## [1.0.0] - 2026-12-16
 
