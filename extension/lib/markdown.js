@@ -58,6 +58,8 @@
       .replace(/\\/g, '\\\\')
       .replace(/[*`[\]]/g, '\\$&')
       .replace(/<(?=[A-Za-z/!?])/g, '\\<')
+      // "&copy;" or "&#169;" shown on the page would otherwise render as "©".
+      .replace(/&(?=(?:[a-z][a-z0-9]*|#\d+|#x[0-9a-f]+);)/gi, '\\&')
       .replace(/_/g, (m, i, s) => (isWordChar(s[i - 1]) && isWordChar(s[i + 1]) ? '_' : '\\_'));
   }
 

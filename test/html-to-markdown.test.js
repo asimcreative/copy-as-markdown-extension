@@ -109,6 +109,13 @@ test('text that looks like Markdown is escaped', () => {
   assert.equal(convert('<p>a &lt;div&gt; tag</p>'), 'a \\<div> tag');
 });
 
+test('character references shown as text stay text', () => {
+  assert.equal(convert('<p>Write &amp;nbsp; or &amp;#169; or &amp;#x2F;</p>'), 'Write \\&nbsp; or \\&#169; or \\&#x2F;');
+  assert.equal(md.linkMarkdown('The &copy; entity', 'https://example.com/?a=1&b=2'), '[The \\&copy; entity](https://example.com/?a=1&b=2)');
+  // A lone "&" cannot start a reference and is left alone.
+  assert.equal(convert('<p>Q&amp;A, R &amp; D; &amp;#; done</p>'), 'Q&A, R & D; &#; done');
+});
+
 test('scripts, styles and hidden elements are skipped', () => {
   assert.equal(convert('<p>Keep</p><script>x()</script><style>p{}</style><p hidden>secret</p><noscript>n</noscript>'), 'Keep');
 });

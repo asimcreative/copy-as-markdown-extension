@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Text that looks like an HTML character reference, such as `&nbsp;` or `&#169;` written out on a page, was rendered as the character itself. The `&` is now escaped in copied text and link labels.
+
 ## [1.0.1] - 2026-12-21
 
 ### Fixed
